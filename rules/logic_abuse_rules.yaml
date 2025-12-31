@@ -1,0 +1,22 @@
+# VSMK Logic Abuse Rules Configuration
+rules:
+  - id: "SCRAPING_DETECTED"
+    description: "High volume of read operations with sequential access patterns."
+    thresholds:
+      read_ratio_min: 0.95
+      request_rate_min: 5  # requests per second avg
+      endpoint_variety_min: 0.1 # accessing same types of endpoints
+    severity: "HIGH"
+
+  - id: "TOKEN_SHARING"
+    description: "Impossible travel or concurrent high-volume usage from multiple IPs."
+    thresholds:
+      max_ips_per_hour: 3
+      concurrent_requests: 10
+    severity: "CRITICAL"
+
+  - id: "INVENTORY_HOARDING"
+    description: "Adding items to cart without checkout."
+    sequence_pattern: ["POST /cart/add", "POST /cart/add", "POST /cart/add"]
+    missing_step: "POST /checkout"
+    severity: "MEDIUM"
